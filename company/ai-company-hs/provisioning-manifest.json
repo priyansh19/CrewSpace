@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "company": {
+    "name": "AI Company HS",
+    "description": "تشغيل شركة رقمية افتراضية من خلال موظفين ذكاء اصطناعي متخصصين، مع بقاء المالك صاحب القرار النهائي.",
+    "budgetMonthlyCents": 0
+  },
+  "provisioningMode": "manual-approved",
+  "prerequisites": [
+    "Create company through authenticated CrewSpace board/company workflow",
+    "Resolve company UUID from the create response",
+    "Create agents in the listed order and map managerId to the created manager UUID",
+    "Keep adapter execution disabled until a real provider is configured",
+    "Upload each instruction bundle through the native managed instructions API"
+  ],
+  "employees": [
+    {
+      "id": "noura",
+      "name": "نورة",
+      "title": "الرئيسة التنفيذية",
+      "role": "ceo",
+      "managerId": null,
+      "instructionsPath": "company/ai-company-hs/instructions/noura/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "fahd",
+      "name": "فهد",
+      "title": "مدير العمليات",
+      "role": "general",
+      "managerId": "noura",
+      "instructionsPath": "company/ai-company-hs/instructions/fahd/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "reem",
+      "name": "ريم",
+      "title": "مديرة المشاريع",
+      "role": "pm",
+      "managerId": "fahd",
+      "instructionsPath": "company/ai-company-hs/instructions/reem/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "khaled",
+      "name": "خالد",
+      "title": "مدير الجودة",
+      "role": "qa",
+      "managerId": "noura",
+      "instructionsPath": "company/ai-company-hs/instructions/khaled/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "omar",
+      "name": "عمر",
+      "title": "المدير التقني CTO",
+      "role": "cto",
+      "managerId": "noura",
+      "instructionsPath": "company/ai-company-hs/instructions/omar/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "yasser",
+      "name": "ياسر",
+      "title": "مطور البرمجيات",
+      "role": "engineer",
+      "managerId": "omar",
+      "instructionsPath": "company/ai-company-hs/instructions/yasser/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "lama",
+      "name": "لمى",
+      "title": "مسؤولة منصة X",
+      "role": "general",
+      "managerId": "noura",
+      "instructionsPath": "company/ai-company-hs/instructions/lama/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "rakan",
+      "name": "راكان",
+      "title": "مسؤول TikTok",
+      "role": "general",
+      "managerId": "noura",
+      "instructionsPath": "company/ai-company-hs/instructions/rakan/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "rahaf",
+      "name": "رهف",
+      "title": "مسؤولة Instagram",
+      "role": "general",
+      "managerId": "noura",
+      "instructionsPath": "company/ai-company-hs/instructions/rahaf/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "waleed",
+      "name": "وليد",
+      "title": "مسؤول LinkedIn",
+      "role": "general",
+      "managerId": "noura",
+      "instructionsPath": "company/ai-company-hs/instructions/waleed/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "salman",
+      "name": "سلمان",
+      "title": "كاتب الأفكار والسيناريوهات",
+      "role": "general",
+      "managerId": "noura",
+      "instructionsPath": "company/ai-company-hs/instructions/salman/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "majed",
+      "name": "ماجد",
+      "title": "مدير الإعلانات",
+      "role": "general",
+      "managerId": "noura",
+      "instructionsPath": "company/ai-company-hs/instructions/majed/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "hind",
+      "name": "هند",
+      "title": "مديرة علاقات العملاء CRM",
+      "role": "general",
+      "managerId": "fahd",
+      "instructionsPath": "company/ai-company-hs/instructions/hind/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "abdullah",
+      "name": "عبدالله",
+      "title": "محلل الأداء",
+      "role": "general",
+      "managerId": "fahd",
+      "instructionsPath": "company/ai-company-hs/instructions/abdullah/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "sara",
+      "name": "سارة",
+      "title": "متخصصة SEO",
+      "role": "researcher",
+      "managerId": "noura",
+      "instructionsPath": "company/ai-company-hs/instructions/sara/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "dana",
+      "name": "دانة",
+      "title": "مصممة جرافيك",
+      "role": "designer",
+      "managerId": "noura",
+      "instructionsPath": "company/ai-company-hs/instructions/dana/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "munira",
+      "name": "منيرة",
+      "title": "متخصصة المستندات",
+      "role": "general",
+      "managerId": "fahd",
+      "instructionsPath": "company/ai-company-hs/instructions/munira/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "turki",
+      "name": "تركي",
+      "title": "مدير المنتجات الرقمية",
+      "role": "general",
+      "managerId": "noura",
+      "instructionsPath": "company/ai-company-hs/instructions/turki/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "asma",
+      "name": "أسماء",
+      "title": "مصممة الدورات التعليمية",
+      "role": "general",
+      "managerId": "noura",
+      "instructionsPath": "company/ai-company-hs/instructions/asma/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "bader",
+      "name": "بدر",
+      "title": "مصمم الأنظمة والقوالب",
+      "role": "engineer",
+      "managerId": "omar",
+      "instructionsPath": "company/ai-company-hs/instructions/bader/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "joud",
+      "name": "جود",
+      "title": "باحثة المنتجات",
+      "role": "researcher",
+      "managerId": "noura",
+      "instructionsPath": "company/ai-company-hs/instructions/joud/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "youssef",
+      "name": "يوسف",
+      "title": "منتج الفيديو",
+      "role": "general",
+      "managerId": "noura",
+      "instructionsPath": "company/ai-company-hs/instructions/youssef/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "tala",
+      "name": "تالا",
+      "title": "باحثة السوق",
+      "role": "researcher",
+      "managerId": "noura",
+      "instructionsPath": "company/ai-company-hs/instructions/tala/AGENTS.md",
+      "adapterConfigured": false
+    },
+    {
+      "id": "rayan",
+      "name": "ريان",
+      "title": "مسؤول التوظيف",
+      "role": "general",
+      "managerId": "fahd",
+      "instructionsPath": "company/ai-company-hs/instructions/rayan/AGENTS.md",
+      "adapterConfigured": false
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+name: Provision AI Company HS
+
+on:
+  workflow_dispatch:
+    inputs:
+      company_id:
+        description: "Optional existing CrewSpace company UUID (leave blank to reuse/create by name)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  provision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: ai-company-hs/integration
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Provision company and employees
+        env:
+          CREWSPACE_URL: ${{ vars.CREWSPACE_URL }}
+          CREWSPACE_BOARD_TOKEN: ${{ secrets.CREWSPACE_BOARD_TOKEN }}
+          CREWSPACE_COMPANY_ID: ${{ inputs.company_id }}
+        run: |
+          if [ -z "$CREWSPACE_URL" ]; then
+            echo "Missing repository variable CREWSPACE_URL."
+            exit 1
+          fi
+          if [ -z "$CREWSPACE_BOARD_TOKEN" ]; then
+            echo "Missing repository secret CREWSPACE_BOARD_TOKEN."
+            exit 1
+          fi
+          node scripts/provision-ai-company-hs.mjs

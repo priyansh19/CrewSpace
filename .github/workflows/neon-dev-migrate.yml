@@ -1,0 +1,45 @@
+name: Neon development migration
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_target:
+        description: "Type ai-company-hs-dev to confirm the target database"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    if: ${{ inputs.confirm_target == 'ai-company-hs-dev' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: ai-company-hs/integration
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build database package
+        run: pnpm --filter @crewspaceai/db build
+
+      - name: Apply CrewSpace migrations to Neon development branch
+        run: pnpm --filter @crewspaceai/db migrate
+        env:
+          DATABASE_URL: ${{ secrets.NEON_DEV_DATABASE_URL }}
